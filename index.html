@@ -54,7 +54,7 @@
     <div class="hello">
       <h1>Ismail Hassoun</h1>
       <p class="lead">I like the parts of a computer where hardware and software meet.</p>
-      <p>I'm a master's student at ETH Zurich, working on computer architecture and systems. For my thesis, I study how an operating system could use processors inside memory chips to manage its own memory.</p>
+      <p>I'm a master's student at ETH Zurich, working on computer architecture and systems. My thesis is on processing-near-memory (PNM) for operating system memory management.</p>
       <p>I graduate in July 2027 and I'm looking for a PhD or a job from that summer on.</p>
       <p class="actions">
         <a class="button" href="mailto:ismailhassoun7@gmail.com">Email me</a>
@@ -93,24 +93,24 @@
     <h2>Research</h2>
     <div class="cards research">
       <article class="card" id="thesis" data-layers="os arch mem">
-        <h3>Master's thesis</h3>
-        <p class="what">SAFARI Research Group, since September 2026. Supervised by Prof. Onur Mutlu and Dr. Yu Liang.</p>
-        <p>Some memory chips now have small processors inside them. I look at how an operating system could use them to manage its own memory, and what has to change for that to work. It's still in progress, so I'll add more when I can share it.</p>
+        <h3>Processing-near-memory for OS memory management</h3>
+        <p class="what">Master's thesis, SAFARI Research Group, since September 2026. Supervised by Prof. Onur Mutlu and Dr. Yu Liang.</p>
+        <p>I study how an operating system can offload its own memory management, such as compaction, to processing-near-memory (PNM) cores that sit next to the DRAM banks, and what support that needs from the kernel and the hardware. It's ongoing, so I'll add results when I can share them.</p>
       </article>
       <article class="card" id="semester" data-layers="os arch mem">
-        <h3>Memory compaction with processing in memory</h3>
+        <h3>Offloading memory compaction to near-memory cores</h3>
         <p class="what">Semester project, SAFARI Research Group, spring 2026.</p>
-        <p>Over time, free memory breaks into small scattered pieces. Linux fixes this by moving data together, which is called compaction. I built a simulator to test whether processors inside the memory could do that job, and tried three designs. The fastest one launches them only once, because starting them and sending them data costs more than the copying.</p>
+        <p>Compaction is mostly page copying, which makes it a natural candidate for PNM. I built a simulator that pairs a Linux-style buddy allocator with simulated cycle counts for UPMEM DPUs, small cores placed next to each DRAM bank, and compared three offload strategies. Launch and transfer overhead costs more than the copy loop, so the best strategy scans on the CPU and sends all page copies in a single launch.</p>
         <figure class="bars">
-          <figcaption>Speed compared with the CPU</figcaption>
+          <figcaption>Speedup over the CPU baseline</figcaption>
           <ul>
             <li class="base" style="--v:1"><span>CPU</span> <b>1x</b></li>
-            <li style="--v:4.61"><span>1 in-memory processor</span> <b>4.61x</b></li>
-            <li style="--v:8.80"><span>4 in-memory processors</span> <b>8.80x</b></li>
-            <li style="--v:13.85"><span>32 in-memory processors</span> <b>13.85x</b></li>
+            <li style="--v:4.61"><span>1 DPU</span> <b>4.61x</b></li>
+            <li style="--v:8.80"><span>4 DPUs</span> <b>8.80x</b></li>
+            <li style="--v:13.85"><span>32 DPUs</span> <b>13.85x</b></li>
           </ul>
         </figure>
-        <p class="note">Best design, total time including launch and transfers. Each processor compacts its own 32 MB of memory, half full and randomly fragmented, and the CPU is timed on the same total. The in-memory processors were timed on the UPMEM simulator; all other times come from a model.</p>
+        <p class="note">Single-launch strategy, end-to-end time, mean of 75 seeds. Each DPU compacts its own 32 MB zone, half full with random fragmentation, and the CPU baseline compacts the same zones. DPU cycles come from the UPMEM functional simulator; host, launch and transfer times are modeled from published figures.</p>
         <p class="more"><a href="https://github.com/0iSMAiL0/PIM-Compaction">Code and report</a></p>
       </article>
     </div>
@@ -120,37 +120,37 @@
     <h2>Projects</h2>
     <div class="cards">
       <article class="card wide" id="mcu" data-layers="app arch">
-        <h3>Image classification on microcontrollers</h3>
+        <h3>CNN inference on microcontroller accelerators</h3>
         <p class="what">ETH Zurich, spring 2026. Python, C, C++</p>
-        <p>I trained small neural networks to recognize images (CIFAR-10) and ran them on two boards with AI accelerators, to see what accuracy costs in time and memory on real hardware.</p>
+        <p>I trained and quantized CNNs for CIFAR-10 and deployed them on two microcontrollers with a neural network accelerator, the Coral Dev Board Micro (Edge TPU) and the MAX78000, to compare accuracy, latency and operation count.</p>
         <dl class="results">
-          <div><dt>93.4%</dt><dd>accuracy at 1.2 ms per image, with the largest model on the Coral board</dd></div>
-          <div><dt>354x</dt><dd>faster than the CPU on the same chip, with the largest model on the MAX78000 board</dd></div>
+          <div><dt>93.4%</dt><dd>INT8 accuracy at 1.2 ms per image on the Edge TPU, for the largest model (153 MMAC)</dd></div>
+          <div><dt>354x</dt><dd>accelerator speedup over the Cortex-M4 on the MAX78000, for the largest model (39 MMAC)</dd></div>
         </dl>
         <p class="more"><a href="https://github.com/0iSMAiL0/MLonMCU-classification-cifar10">Code and results</a></p>
       </article>
       <article class="card wide" id="zynq" data-layers="app arch logic">
-        <h3>Hardware/software co-design on a Zynq chip</h3>
+        <h3>Hardware/software co-design on a Zynq SoC</h3>
         <p class="what">EPFL, spring 2025. C, HLS, FPGA and ARM</p>
-        <p>I split an image classifier and a radio telescope pipeline between an ARM processor and an FPGA. The telescope pipeline searches for the 21 cm line of hydrogen.</p>
+        <p>I partitioned a CNN classifier and a radio telescope pipeline, which detects the 21 cm hydrogen line, between the ARM cores and the FPGA, using HLS pipelining, loop unrolling and quantization from 32 to 8 bits.</p>
         <dl class="results">
-          <div><dt>20 s to 3 s</dt><dd>approximate time for the whole telescope pipeline, mostly thanks to a faster FFT</dd></div>
+          <div><dt>20 s to 3 s</dt><dd>approximate end-to-end runtime of the telescope pipeline, mostly from accelerating the FFT</dd></div>
         </dl>
       </article>
       <article class="card" id="compiler" data-layers="comp isa">
-        <h3>OCaml compiler to x86</h3>
+        <h3>Compiler to x86, written in OCaml</h3>
         <p class="what">ETH Zurich, 2026. OCaml, LLVM IR</p>
-        <p>A compiler that goes through LLVM IR down to x86 assembly, with dataflow analyses and register allocation.</p>
+        <p>A compiler that lowers its source language to LLVM IR and then to x86 assembly, with dataflow analyses and register allocation.</p>
       </article>
       <article class="card" id="hls" data-layers="comp logic">
-        <h3>Faster loops in hardware generated from C</h3>
-        <p class="what">ETH Zurich, 2026. High-level synthesis, Vitis HLS</p>
-        <p>I worked out why some loops could not start a new iteration every clock cycle, rewrote them, and compared static with dynamic scheduling.</p>
+        <h3>Loop pipelining in high-level synthesis</h3>
+        <p class="what">ETH Zurich, 2026. Vitis HLS</p>
+        <p>I analyzed why pipelined kernels missed an initiation interval of 1, refactored them, and compared static pipelining with dynamic scheduling.</p>
       </article>
       <article class="card" id="vga" data-layers="logic">
         <h3>VGA controller</h3>
         <p class="what">Bachelor project, EPFL, spring 2025. VHDL</p>
-        <p>A reusable controller for the Intel DE10-Lite board, so that future EPFL students can drive a screen without having to deal with VGA timing.</p>
+        <p>A reusable controller for the Intel DE10-Lite FPGA board, so that future EPFL students can drive a display without handling VGA timing.</p>
       </article>
     </div>
   </section>
