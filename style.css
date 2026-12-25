@@ -84,12 +84,11 @@ a:hover { color: var(--link); }
 .lead { font-size: clamp(1.375rem, 2.4vw, 1.625rem); line-height: 1.35; color: var(--ink); }
 .hello .actions { margin-top: 1.75rem; }
 .path { display: grid; }
-.path li { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.5rem; padding-bottom: 2rem; }
+.path li { position: relative; padding: 0 0 2rem 2.25rem; }
 .path li:last-child { padding-bottom: 0; }
-.path li:not(:last-child)::before { content: ""; position: absolute; left: 3.5rem; top: 4.25rem; bottom: 0; width: 2px; background: var(--line); }
-.logo { display: grid; place-items: center; width: 7rem; height: 4.25rem; padding: .8rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
-.logo img { display: block; width: 100%; height: auto; }
-.path h2 { font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+.path li::before { content: ""; position: absolute; left: 0; top: .35rem; width: .875rem; height: .875rem; border-radius: 50%; background: var(--link); z-index: 1; }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: calc(.4375rem - 1px); top: .6rem; bottom: -.5rem; width: 2px; background: var(--line); }
+.path h2 { font-size: 1.1875rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
 .path p { line-height: 1.45; }
 .when, .what { color: var(--muted); font-size: 1rem; }
 
@@ -191,9 +190,6 @@ footer h2 + p { margin-top: .5rem; }
   .bar nav a[aria-current] { font-weight: 700; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card, .card.wide, .two .card { grid-column: auto; }
-  .path li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1rem; }
-  .logo { width: 5.5rem; height: 3.5rem; padding: .6rem; }
-  .path li:not(:last-child)::before { left: 2.75rem; top: 3.5rem; }
   .tower { grid-template-columns: minmax(0, 1fr) 8.75rem; margin-inline: -.25rem; }
   .labels button { left: calc(100% - 8.75rem); width: 8.75rem; font-size: .9375rem; padding: .55rem .5rem; }
   .labels small { font-size: .8125rem; }

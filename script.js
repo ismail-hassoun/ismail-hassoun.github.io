@@ -15,7 +15,7 @@
     { id: 'comp', name: 'Compilers',
       text: 'They turn a program into instructions the machine can run. I built one in OCaml, and studied how a different kind of compiler turns C into hardware.',
       work: ['compiler', 'hls'],
-      eth: ['Compiler Design', 'Advanced Compiler Design (spring 2027)'],
+      eth: ['Compiler Design', 'Advanced Compiler Design and Construction (spring 2027)'],
       epfl: ['Project Oriented Programming'] },
     { id: 'os', name: 'Operating system',
       text: 'It shares the machine between programs and manages its memory. My research is about how Linux hands out memory and moves it around.',
