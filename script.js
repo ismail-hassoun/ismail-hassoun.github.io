@@ -58,13 +58,13 @@
   /* ---------- Small stack on each card ---------- */
   for (const card of $$('.card[data-layers]')) {
     const used = card.dataset.layers.split(' ');
-    const names = LAYERS.filter(l => used.includes(l.id)).map(l => l.name);
+    const names = LAYERS.filter(l => used.includes(l.id)).map(l => `<a href="#stack" data-layer="${l.id}" title="See this layer">${l.name}</a>`);
     const plates = PLATES.map((l, i) => {
       const y = 11 + i * 8;
       return `<polygon ${l.id === 'isa' ? 'data-isa' : ''} class="${used.includes(l.id) ? 'on' : ''}" style="--c:var(--${l.id})" points="36,${y - 10} 70,${y} 36,${y + 10} 2,${y}"/>`;
     }).reverse().join('');
     const mem = used.includes('mem') ? '<polygon class="on" style="--c:var(--mem)" points="31,7 36,5.5 41,7 41,69 36,71 31,69"/>' : '';
-    card.insertAdjacentHTML('afterbegin', `<p class="where"><svg class="mini" viewBox="0 0 72 72" aria-hidden="true">${plates}${mem}</svg><span>${names.join('<br>')}</span></p>`);
+    card.insertAdjacentHTML('afterbegin', `<p class="where"><svg class="mini" viewBox="0 0 72 72" aria-hidden="true">${plates}${mem}</svg><span>${names.join(' ')}</span></p>`);
   }
 
   /* ---------- The big stack ---------- */
@@ -106,13 +106,18 @@
   const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
   let picked = null;
 
+  // Light the picked layer, or every layer of the project whose link is pointed at.
+  function paint(project) {
+    for (const p of parts) {
+      const id = p.dataset.id;
+      p.classList.toggle('on', project ? project.includes(id) : id === picked);
+      p.classList.toggle('near', !project && !picked && HOME.near.includes(id));
+    }
+  }
   function show(id) {
     picked = id;
     const l = LAYERS.find(x => x.id === id);
-    for (const p of parts) {
-      p.classList.toggle('on', p.dataset.id === id);
-      p.classList.toggle('near', !l && HOME.near.includes(p.dataset.id));
-    }
+    paint();
     for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.id === id);
     panel.style.setProperty('--c', id === 'isa' ? 'var(--muted)' : l ? `var(--${id})` : 'var(--ink)');
     const work = (title, ids) => ids.length ? `<h4>${title}</h4>${list(ids.map(w => `<a href="#${w}">${$(`#${w} h3`).textContent}</a>`))}` : '';
@@ -137,6 +142,14 @@
       next.focus(); show(next.dataset.id);
     } else if (e.key === 'Escape') show(null);
   });
+  const trace = e => {
+    const a = e.target.closest('a');
+    if (a && (e.type === 'focusin' ? a.matches(':focus-visible') : e.pointerType === 'mouse')) paint($(a.hash).dataset.layers.split(' '));
+  };
+  for (const type of ['pointerover', 'focusin']) panel.addEventListener(type, trace);
+  for (const type of ['pointerout', 'focusout']) panel.addEventListener(type, () => paint());
+  // Layer names on the cards lead back up to that layer.
+  for (const a of $$('.where a')) a.addEventListener('click', () => show(a.dataset.layer));
   $('#explore').hidden = false;
   show(null);
 

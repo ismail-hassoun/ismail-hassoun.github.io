@@ -101,11 +101,16 @@
         <h3>Memory compaction with processing in memory</h3>
         <p class="what">Semester project, SAFARI Research Group, spring 2026.</p>
         <p>Over time, free memory breaks into small scattered pieces. Linux fixes this by moving data together, which is called compaction. I built a simulator to test whether processors inside the memory could do that job, and tried three designs. The fastest one launches them only once, because starting them and sending them data costs more than the copying.</p>
-        <dl class="results">
-          <div><dt>13.85x</dt><dd>faster than the CPU, using 32 in-memory processors</dd></div>
-          <div><dt>4.61x</dt><dd>faster than the CPU, using a single one</dd></div>
-        </dl>
-        <p class="note">Best design, total time including launch and transfers, for half-full memory with random fragmentation. The in-memory processors were timed on the UPMEM simulator; all other times come from a model.</p>
+        <figure class="bars">
+          <figcaption>Speed compared with the CPU</figcaption>
+          <ul>
+            <li class="base" style="--v:1"><span>CPU</span> <b>1x</b></li>
+            <li style="--v:4.61"><span>1 in-memory processor</span> <b>4.61x</b></li>
+            <li style="--v:8.80"><span>4 in-memory processors</span> <b>8.80x</b></li>
+            <li style="--v:13.85"><span>32 in-memory processors</span> <b>13.85x</b></li>
+          </ul>
+        </figure>
+        <p class="note">Best design, total time including launch and transfers. Each processor compacts its own 32 MB of memory, half full and randomly fragmented, and the CPU is timed on the same total. The in-memory processors were timed on the UPMEM simulator; all other times come from a model.</p>
         <p class="more"><a href="https://github.com/0iSMAiL0/PIM-Compaction">Code and report</a></p>
       </article>
     </div>
@@ -127,7 +132,7 @@
       <article class="card wide" id="zynq" data-layers="app arch logic">
         <h3>Hardware/software co-design on a Zynq chip</h3>
         <p class="what">EPFL, spring 2025. C, HLS, FPGA and ARM</p>
-        <p>We split an image classifier and a radio telescope pipeline between an ARM processor and an FPGA. The telescope pipeline searches for the 21 cm line of hydrogen.</p>
+        <p>I split an image classifier and a radio telescope pipeline between an ARM processor and an FPGA. The telescope pipeline searches for the 21 cm line of hydrogen.</p>
         <dl class="results">
           <div><dt>20 s to 3 s</dt><dd>approximate runtime, before and after</dd></div>
         </dl>
