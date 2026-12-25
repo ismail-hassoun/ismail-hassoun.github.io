@@ -100,7 +100,12 @@
       <article class="card" id="semester" data-layers="os arch mem">
         <h3>Memory compaction with processing in memory</h3>
         <p class="what">Semester project, SAFARI Research Group, spring 2026.</p>
-        <p>I built a simulator around a Linux-style page allocator to test whether processors inside the memory can take over the job of tidying it up. Starting them and sending them data cost more than the copying itself, so how the work is handed over matters most.</p>
+        <p>I built a simulator around a Linux-style page allocator to test whether processors inside the memory can take over the job of tidying it up. The copying itself is quick. Launching the processors and sending them data is what costs time.</p>
+        <dl class="results">
+          <div><dt>13.85x</dt><dd>faster than the CPU with 32 processors, for the best of three designs</dd></div>
+          <div><dt>4.61x</dt><dd>faster with only one</dd></div>
+        </dl>
+        <p class="note">Half-full memory with random fragmentation. Processor time comes from the UPMEM simulator, transfer and CPU time from a model.</p>
         <p class="more"><a href="https://github.com/0iSMAiL0/PIM-Compaction">Code and report</a></p>
       </article>
     </div>
@@ -112,13 +117,20 @@
       <article class="card wide" id="mcu" data-layers="app arch">
         <h3>Image classification on microcontrollers</h3>
         <p class="what">ETH Zurich, spring 2026. Python, C, C++</p>
-        <p>I trained small neural networks and ran them on two boards with AI accelerators. The best one gets 93% accuracy on CIFAR-10 in 1.2 ms per image. On one of the boards, the accelerator was up to 354 times faster than the CPU next to it.</p>
+        <p>I trained small neural networks and ran them on two boards with AI accelerators, to see what accuracy costs in time and memory on real hardware.</p>
+        <dl class="results">
+          <div><dt>93.4%</dt><dd>accuracy on CIFAR-10, at 1.2 ms per image</dd></div>
+          <div><dt>354x</dt><dd>faster on the accelerator than on the CPU next to it, at most</dd></div>
+        </dl>
         <p class="more"><a href="https://github.com/0iSMAiL0/MLonMCU-classification-cifar10">Code and results</a></p>
       </article>
       <article class="card wide" id="zynq" data-layers="app arch logic">
         <h3>Hardware/software co-design on a Zynq chip</h3>
         <p class="what">EPFL, spring 2025. C, HLS, FPGA and ARM</p>
-        <p>We split an image classifier and a radio telescope pipeline between an ARM processor and an FPGA. The telescope pipeline searches for the 21 cm line of hydrogen. Runtime went from about 20 seconds to about 3.</p>
+        <p>We split an image classifier and a radio telescope pipeline between an ARM processor and an FPGA. The telescope pipeline searches for the 21 cm line of hydrogen.</p>
+        <dl class="results">
+          <div><dt>20 s to 3 s</dt><dd>approximate runtime, before and after</dd></div>
+        </dl>
       </article>
       <article class="card" id="compiler" data-layers="comp isa">
         <h3>OCaml compiler to x86</h3>
