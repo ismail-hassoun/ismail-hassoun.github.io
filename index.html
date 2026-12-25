@@ -54,7 +54,7 @@
     <div class="hello">
       <h1>Ismail Hassoun</h1>
       <p class="lead">I like the parts of a computer where hardware and software meet.</p>
-      <p>I'm a master's student at ETH Zurich working on computer architecture and systems. I usually start from the memory, then go up into the operating system and the compiler or down into the hardware, wherever the problem leads.</p>
+      <p>I'm a master's student at ETH Zurich, working on computer architecture and systems. For my thesis, I study how an operating system could use processors inside memory chips to manage its own memory.</p>
       <p>I graduate in July 2027 and I'm looking for a PhD or a job from that summer on.</p>
       <p class="actions">
         <a class="button" href="mailto:ismailhassoun7@gmail.com">Email me</a>
@@ -78,34 +78,34 @@
   <section class="band" id="stack">
     <div class="wrap">
       <h2>From software to circuits</h2>
-      <p class="intro">A computer is built in layers. Pick one to see what I've done and studied there.</p>
+      <p class="intro">Click a layer to see my projects and courses there.</p>
       <div class="explore" id="explore" hidden>
         <div class="tower">
           <svg id="plates" viewBox="0 0 400 564" aria-hidden="true"></svg>
           <div class="labels" id="labels" role="group" aria-label="Layers of a computer"></div>
         </div>
-        <div class="panel" id="panel" aria-live="polite"></div>
+        <div class="panel" id="panel"></div>
       </div>
     </div>
   </section>
 
   <section class="wrap" id="research">
     <h2>Research</h2>
-    <div class="cards two">
+    <div class="cards research">
       <article class="card" id="thesis" data-layers="os arch mem">
         <h3>Master's thesis</h3>
         <p class="what">SAFARI Research Group, since September 2026. Supervised by Prof. Onur Mutlu and Dr. Yu Liang.</p>
-        <p>Some memory chips now have small processors inside them. I study how an operating system could use them to manage its own memory, and what has to change in the system for that to work. It's still in progress, so I'll add more when I can share it.</p>
+        <p>Some memory chips now have small processors inside them. I look at how an operating system could use them to manage its own memory, and what has to change for that to work. It's still in progress, so I'll add more when I can share it.</p>
       </article>
       <article class="card" id="semester" data-layers="os arch mem">
         <h3>Memory compaction with processing in memory</h3>
         <p class="what">Semester project, SAFARI Research Group, spring 2026.</p>
-        <p>I built a simulator around a Linux-style page allocator to test whether processors inside the memory can take over the job of tidying it up. The copying itself is quick. Launching the processors and sending them data is what costs time.</p>
+        <p>Over time, free memory breaks into small scattered pieces. Linux fixes this by moving data together, which is called compaction. I built a simulator to test whether processors inside the memory could do that job, and tried three designs. The fastest one launches them only once, because starting them and sending them data costs more than the copying.</p>
         <dl class="results">
-          <div><dt>13.85x</dt><dd>faster than the CPU with 32 processors, for the best of three designs</dd></div>
-          <div><dt>4.61x</dt><dd>faster with only one</dd></div>
+          <div><dt>13.85x</dt><dd>faster than the CPU, using 32 in-memory processors</dd></div>
+          <div><dt>4.61x</dt><dd>faster than the CPU, using a single one</dd></div>
         </dl>
-        <p class="note">Half-full memory with random fragmentation. Processor time comes from the UPMEM simulator, transfer and CPU time from a model.</p>
+        <p class="note">Best design, total time including launch and transfers, for half-full memory with random fragmentation. The in-memory processors were timed on the UPMEM simulator; all other times come from a model.</p>
         <p class="more"><a href="https://github.com/0iSMAiL0/PIM-Compaction">Code and report</a></p>
       </article>
     </div>
@@ -117,10 +117,10 @@
       <article class="card wide" id="mcu" data-layers="app arch">
         <h3>Image classification on microcontrollers</h3>
         <p class="what">ETH Zurich, spring 2026. Python, C, C++</p>
-        <p>I trained small neural networks and ran them on two boards with AI accelerators, to see what accuracy costs in time and memory on real hardware.</p>
+        <p>I trained small neural networks to recognize images (CIFAR-10) and ran them on two boards with AI accelerators, to see what accuracy costs in time and memory on real hardware.</p>
         <dl class="results">
-          <div><dt>93.4%</dt><dd>accuracy on CIFAR-10, at 1.2 ms per image</dd></div>
-          <div><dt>354x</dt><dd>faster on the accelerator than on the CPU next to it, at most</dd></div>
+          <div><dt>93.4%</dt><dd>accuracy at 1.2 ms per image, with the largest model on the Coral board</dd></div>
+          <div><dt>354x</dt><dd>faster than the CPU on the same chip, with the largest model on the MAX78000 board</dd></div>
         </dl>
         <p class="more"><a href="https://github.com/0iSMAiL0/MLonMCU-classification-cifar10">Code and results</a></p>
       </article>
@@ -138,8 +138,8 @@
         <p>A compiler that goes through LLVM IR down to x86 assembly, with dataflow analyses and register allocation.</p>
       </article>
       <article class="card" id="hls" data-layers="comp logic">
-        <h3>Pipelining in high-level synthesis</h3>
-        <p class="what">ETH Zurich, 2026. Vitis HLS</p>
+        <h3>Faster loops in hardware generated from C</h3>
+        <p class="what">ETH Zurich, 2026. High-level synthesis, Vitis HLS</p>
         <p>I worked out why some loops could not start a new iteration every clock cycle, rewrote them, and compared static with dynamic scheduling.</p>
       </article>
       <article class="card" id="vga" data-layers="logic">
@@ -155,12 +155,6 @@
     <div class="about">
       <div>
         <p class="story">I grew up in a small village in the north of Lebanon, one of seven children, and stayed there until I finished high school. At 17 I moved to Lausanne to study at EPFL, and four years later to Zurich.</p>
-        <p>Away from the computer I like sports, TV shows and long conversations.</p>
-        <ol class="route">
-          <li><b>Lebanon</b><span>until 2021</span></li>
-          <li><b>Lausanne</b><span>2021 to 2025</span></li>
-          <li><b>Zurich</b><span>since 2025</span></li>
-        </ol>
       </div>
       <dl>
         <div><dt>Programming</dt><dd>C, C++, Python, OCaml, assembly, CUDA, OpenMP, VHDL</dd></div>

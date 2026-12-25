@@ -5,51 +5,52 @@
   document.documentElement.classList.add('js');
 
   /* ---------- What each layer shows ---------- */
-  // text: one sentence on what the layer does, one on what I did there.
+  // text: what I did there first, then what the layer is about.
   const LAYERS = [
     { id: 'app', name: 'Applications',
-      text: 'The programs people actually want to run. I have worked on image classification and on a pipeline that processes radio telescope data.',
+      text: 'I have worked on image classification and on a pipeline that processes radio telescope data. Programs like these decide what the rest of the machine has to be good at.',
       work: ['mcu', 'zynq'],
       eth: ['Machine Learning on Microcontrollers', 'Image Analysis and Computer Vision'],
       epfl: ['Fundamentals of Machine Learning', 'Data Science for Engineers', 'Signal Processing'] },
     { id: 'comp', name: 'Compilers',
-      text: 'They turn a program into instructions the machine can run. I built one in OCaml, and studied how a different kind of compiler turns C into hardware.',
+      text: 'I built a compiler in OCaml that goes down to x86 assembly, and studied how a different kind of compiler turns C into hardware.',
       work: ['compiler', 'hls'],
       eth: ['Compiler Design', 'Advanced Compiler Design and Construction (spring 2027)'],
       epfl: ['Project Oriented Programming'] },
     { id: 'os', name: 'Operating system',
-      text: 'It shares the machine between programs and manages its memory. My research is about how Linux hands out memory and moves it around.',
+      text: 'My research is here: how Linux hands out memory and moves it around, and whether processors inside the memory could take over part of that work.',
       work: ['thesis', 'semester'],
       eth: ['Embedded Systems', 'Advanced Operating Systems (spring 2027)'], epfl: [] },
     { id: 'isa', name: 'Instruction set', note: 'software meets hardware',
-      text: 'The contract between the two sides: what software may ask for, and what hardware must do. My compiler generates x86 code, so it has to respect that contract.',
+      text: 'My compiler generates x86 code, so everything it produces has to follow the rules set here. This is the line where software ends and hardware begins.',
       work: ['compiler'],
       eth: ['Compiler Design', 'Computer Architecture'],
       epfl: ['Microcontrollers and Digital Systems', 'Microprogrammed Embedded Systems'] },
     { id: 'arch', name: 'Architecture',
-      text: 'It decides how the machine carries out instructions, and how fast. I have compared accelerators with CPUs, and helped build accelerators on an FPGA.',
-      work: ['mcu', 'zynq', 'thesis'],
+      text: 'I have compared AI accelerators with the CPUs next to them, and worked on splitting programs between a processor and an FPGA. This layer decides how instructions are carried out, and how fast.',
+      work: ['mcu', 'zynq', 'thesis', 'semester'],
       eth: ['Computer Architecture', 'SoC for Data Analytics and Machine Learning', 'Design of Parallel and High-Performance Computing'],
       epfl: ['Lab on Hardware-Software Digital Systems Codesign'] },
     { id: 'logic', name: 'Digital logic',
-      text: 'Registers and gates that do the work, one clock cycle at a time. I have designed a display controller in VHDL and tuned circuits generated from C.',
+      text: 'I designed a display controller in VHDL, and worked out what slows down circuits generated from C. Here, everything happens one clock cycle at a time.',
       work: ['vga', 'hls', 'zynq'],
       eth: ['Synthesis of Digital Circuits'],
       epfl: ['Digital Systems Design', 'Logic Systems'] },
     { id: 'circ', name: 'Circuits',
-      text: 'Transistors and wires, where speed, area and power are finally decided. I know this layer from my courses on chip design.',
+      text: 'I know this layer from my courses on chip design. It is where speed, area and power are finally decided.',
       work: [],
       eth: ['VLSI 3: Full-Custom Digital Circuit Design'],
       epfl: ['Digital IC Design', 'Analog IC Design', 'Electronics I and II'] },
     { id: 'mem', name: 'Memory', note: 'runs through every layer',
-      text: 'Every layer depends on it, from the data in a program to the cells that store each bit. Moving data often costs more than computing on it, so this is where my research starts.',
+      text: 'This is where my research starts. Moving data often costs more than computing on it, and every layer depends on it.',
       work: ['thesis', 'semester'],
       eth: ['Computer Architecture', 'Design of Parallel and High-Performance Computing'], epfl: [] },
   ];
   const HOME = {
-    name: 'Where I like to work',
-    html: `<p>These layers are often designed separately, and each one ends up working around the others. I like problems that cross them, especially close to the line between software and hardware.</p>
+    name: 'Across the layers',
+    html: `<p>These layers are often designed separately, and each one ends up working around the others. I like the problems that cross them.</p>
       <p>Memory is the part I know best. It isn't a layer of its own: it runs through all of them.</p>`,
+    work: ['thesis', 'semester', 'zynq', 'compiler'],
     near: ['comp', 'os', 'isa', 'arch', 'mem'],
   };
   const PLATES = LAYERS.filter(l => l.id !== 'mem');
@@ -57,13 +58,13 @@
   /* ---------- Small stack on each card ---------- */
   for (const card of $$('.card[data-layers]')) {
     const used = card.dataset.layers.split(' ');
-    const names = LAYERS.filter(l => used.includes(l.id)).map(l => l.name.toLowerCase());
+    const names = LAYERS.filter(l => used.includes(l.id)).map(l => l.name);
     const plates = PLATES.map((l, i) => {
       const y = 11 + i * 8;
       return `<polygon ${l.id === 'isa' ? 'data-isa' : ''} class="${used.includes(l.id) ? 'on' : ''}" style="--c:var(--${l.id})" points="36,${y - 10} 70,${y} 36,${y + 10} 2,${y}"/>`;
     }).reverse().join('');
     const mem = used.includes('mem') ? '<polygon class="on" style="--c:var(--mem)" points="31,7 36,5.5 41,7 41,69 36,71 31,69"/>' : '';
-    card.insertAdjacentHTML('afterbegin', `<svg class="mini" viewBox="0 0 72 72" role="img" aria-label="Layers: ${names.join(', ')}"><title>${names.join(', ')}</title>${plates}${mem}</svg>`);
+    card.insertAdjacentHTML('afterbegin', `<p class="where"><svg class="mini" viewBox="0 0 72 72" aria-hidden="true">${plates}${mem}</svg><span>${names.join('<br>')}</span></p>`);
   }
 
   /* ---------- The big stack ---------- */
@@ -114,10 +115,11 @@
     }
     for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.id === id);
     panel.style.setProperty('--c', id === 'isa' ? 'var(--muted)' : l ? `var(--${id})` : 'var(--ink)');
-    if (!l) { panel.innerHTML = `<h3>${HOME.name}</h3>${HOME.html}`; return; }
+    const work = (title, ids) => ids.length ? `<h4>${title}</h4>${list(ids.map(w => `<a href="#${w}">${$(`#${w} h3`).textContent}</a>`))}` : '';
+    if (!l) { panel.innerHTML = `<h3>${HOME.name}</h3>${HOME.html}${work('Work that does this', HOME.work)}`; return; }
     const school = (name, courses) => courses.length ? `<div class="school"><span>${name}</span>${list(courses)}</div>` : '';
     panel.innerHTML = `<h3>${l.name}</h3><p>${l.text}</p>` +
-      (l.work.length ? `<h4>Work</h4>${list(l.work.map(w => `<a href="#${w}">${$(`#${w} h3`).textContent}</a>`))}` : '') +
+      work('Work', l.work) +
       `<h4>Courses</h4>${school('ETH', l.eth)}${school('EPFL', l.epfl)}`;
   }
   const pick = e => { const t = e.target.closest('[data-id]'); if (t) show(t.dataset.id === picked ? null : t.dataset.id); };
